@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# local data (sqlite databases — never commit)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# environment — never commit real credentials
+.env
+.env.local
+.env.*.local
+
+# lockfile (versions are pinned exactly in package.json files)
+package-lock.json
+
+# test artifacts
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# os/editor
+.DS_Store
+*.swp

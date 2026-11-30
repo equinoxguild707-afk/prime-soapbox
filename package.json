@@ -1,0 +1,28 @@
+{
+  "name": "prime-soapbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prime Soapbox — universal communications infrastructure connecting humans, languages and independent intelligence systems.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @prime-soapbox/web",
+    "build": "npm run build --workspace @prime-soapbox/web",
+    "db:migrate": "npm run db:migrate --workspace @prime-soapbox/database",
+    "test": "vitest run --config tests/integration/vitest.config.ts",
+    "test:translation": "vitest run --config tests/translation/vitest.config.ts",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49.1",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "20.17.0",
+    "typescript": "5.7.0",
+    "vitest": "2.1.8"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
