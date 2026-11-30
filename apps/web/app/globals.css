@@ -1,0 +1,360 @@
+/* Prime Soapbox — Stage 0/1 visual foundation.
+   Dark graphite surfaces, restrained neon-green accents (directive §8),
+   light theme available. Plain CSS, no framework, mobile-first. */
+
+:root,
+:root[data-theme="dark"] {
+  --bg: #0e1013;
+  --surface: #16191e;
+  --surface-2: #1d2127;
+  --border: #2a2f37;
+  --text: #e8eaed;
+  --text-dim: #9aa3ad;
+  --accent: #3dff9c;
+  --accent-dim: rgba(61, 255, 156, 0.14);
+  --danger: #ff6b6b;
+  --warn: #ffd166;
+  --info: #6bb8ff;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #eceef1;
+  --border: #d4d8de;
+  --text: #1b1e23;
+  --text-dim: #5c6670;
+  --accent: #0b9d58;
+  --accent-dim: rgba(11, 157, 88, 0.12);
+  --danger: #c92a2a;
+  --warn: #b8860b;
+  --info: #1971c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------- home ------------------------------- */
+
+.hero {
+  text-align: center;
+  margin: 2.5rem 0 1.5rem;
+}
+
+.hero h1 {
+  font-size: 1.9rem;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.35rem;
+}
+
+.hero h1 .prime {
+  color: var(--accent);
+}
+
+.hero p {
+  color: var(--text-dim);
+  margin: 0;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.card .hint {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin: 0 0 1rem;
+}
+
+label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin: 0.75rem 0 0.25rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+button {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary {
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-top: 0.6rem;
+}
+
+/* ------------------------------- room ------------------------------- */
+
+.room-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+}
+
+.room-header .code {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.header-controls select {
+  width: auto;
+}
+
+.participants {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  padding: 0.4rem 0.2rem;
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.message {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+}
+
+.message .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: baseline;
+  margin-bottom: 0.3rem;
+}
+
+.message .sender {
+  font-weight: 700;
+}
+
+.message .time {
+  color: var(--text-dim);
+  font-size: 0.75rem;
+}
+
+.lang-chip,
+.status-chip {
+  font-size: 0.68rem;
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-chip.demo {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.status-chip.verified {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.status-chip.gloss,
+.status-chip.unverified {
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.status-chip.failed {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.message .text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message .original {
+  color: var(--text-dim);
+  border-left: 3px solid var(--border);
+  padding-left: 0.6rem;
+  margin-top: 0.4rem;
+}
+
+.message .translation {
+  margin-top: 0.15rem;
+}
+
+.translation-failed {
+  color: var(--danger);
+  font-size: 0.85rem;
+}
+
+.uncertainty {
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--warn);
+}
+
+.uncertainty details {
+  margin-top: 0.25rem;
+  color: var(--text-dim);
+}
+
+.uncertainty ul {
+  margin: 0.25rem 0;
+  padding-left: 1.1rem;
+}
+
+.view-toggle {
+  margin-top: 0.45rem;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.view-toggle button,
+.retry-btn {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+  font-weight: 500;
+}
+
+.retry-btn {
+  border-color: var(--warn);
+  color: var(--warn);
+  background: transparent;
+}
+
+.composer {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.6rem 0;
+}
+
+.composer textarea {
+  flex: 1;
+  resize: none;
+  min-height: 2.6rem;
+  max-height: 8rem;
+}
+
+.composer button {
+  align-self: flex-end;
+}
+
+.notice {
+  background: var(--accent-dim);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 0.6rem;
+  }
+  .room-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .composer button {
+    width: auto;
+  }
+}
